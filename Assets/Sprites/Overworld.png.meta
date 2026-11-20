@@ -331,15 +331,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_6
+      name: house
       rect:
         serializedVersion: 2
         x: 96
-        y: 560
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        y: 496
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.50000095, y: 0.5315361}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2443,13 +2443,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_102
+      name: window
       rect:
         serializedVersion: 2
         x: 400
-        y: 528
+        y: 512
         width: 16
-        height: 16
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -16259,13 +16259,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_730
+      name: veza
       rect:
         serializedVersion: 2
         x: 0
-        y: 224
-        width: 16
-        height: 16
+        y: 128
+        width: 48
+        height: 112
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -17425,13 +17425,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_783
+      name: "\u043C\u0456\u0441\u0442"
       rect:
         serializedVersion: 2
         x: 400
-        y: 208
-        width: 16
-        height: 16
+        y: 112
+        width: 80
+        height: 112
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -18569,15 +18569,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_835
+      name: g
       rect:
         serializedVersion: 2
         x: 432
         y: 176
         width: 16
         height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.52225304, y: 0.45548916}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -21077,13 +21077,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_949
+      name: P1
       rect:
         serializedVersion: 2
         x: 48
-        y: 96
-        width: 16
-        height: 16
+        y: 80
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -21121,13 +21121,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_951
+      name: P2
       rect:
         serializedVersion: 2
         x: 80
-        y: 96
-        width: 16
-        height: 16
+        y: 81
+        width: 32
+        height: 31
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -21165,13 +21165,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_953
+      name: P3
       rect:
         serializedVersion: 2
         x: 112
-        y: 96
-        width: 16
-        height: 16
+        y: 80
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -21209,13 +21209,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_955
+      name: P4
       rect:
         serializedVersion: 2
         x: 144
-        y: 96
-        width: 16
-        height: 16
+        y: 80
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -21253,13 +21253,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_957
+      name: P5
       rect:
         serializedVersion: 2
         x: 176
-        y: 96
-        width: 16
-        height: 16
+        y: 80
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -22089,13 +22089,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Overworld_995
+      name: p6
       rect:
         serializedVersion: 2
         x: 48
-        y: 64
+        y: 48
         width: 16
-        height: 16
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -23851,7 +23851,6 @@ TextureImporter:
       Overworld_1017: -216780355
       Overworld_1018: -1243801430
       Overworld_1019: 1160274755
-      Overworld_102: -1260609941
       Overworld_1020: -271207038
       Overworld_1021: -1330109891
       Overworld_1022: 49776109
@@ -24448,7 +24447,6 @@ TextureImporter:
       Overworld_597: -596377193
       Overworld_598: 1970140378
       Overworld_599: 2058910339
-      Overworld_6: -4047186976618406303
       Overworld_60: -1580312749
       Overworld_600: 326318879
       Overworld_601: -341486669
@@ -24594,7 +24592,6 @@ TextureImporter:
       Overworld_728: -1931304632
       Overworld_729: -884950594
       Overworld_73: 1755364849
-      Overworld_730: 98413562
       Overworld_731: -476003222
       Overworld_732: 770769130
       Overworld_733: -1502100520
@@ -24652,7 +24649,6 @@ TextureImporter:
       Overworld_780: -206287841
       Overworld_781: -541875183
       Overworld_782: -498494977
-      Overworld_783: -1771451881
       Overworld_784: -46747997
       Overworld_785: 1451470070
       Overworld_786: 1870791147
@@ -24710,7 +24706,6 @@ TextureImporter:
       Overworld_832: 1260076043
       Overworld_833: -1087669977
       Overworld_834: -1482282251
-      Overworld_835: -1637836573
       Overworld_836: 882863845
       Overworld_837: 1945043253
       Overworld_838: 599512152
@@ -24836,16 +24831,11 @@ TextureImporter:
       Overworld_946: -624487239
       Overworld_947: 509346952
       Overworld_948: 1133052209
-      Overworld_949: -969445106
       Overworld_95: -1065322039
       Overworld_950: -949247530
-      Overworld_951: -1861304380
       Overworld_952: 335546867
-      Overworld_953: -1909426025
       Overworld_954: -172151573
-      Overworld_955: -2098741096
       Overworld_956: 1721712189
-      Overworld_957: -721232779
       Overworld_958: 1010234668
       Overworld_959: -1332395040
       Overworld_96: -1300178029
@@ -24887,12 +24877,22 @@ TextureImporter:
       Overworld_992: 424461753
       Overworld_993: 500382594
       Overworld_994: -1651373449
-      Overworld_995: -1629229338
       Overworld_996: 1960559133
       Overworld_997: 948531254
       Overworld_998: -1331933131
       Overworld_999: -2127018587
+      P1: -969445106
+      P2: -1861304380
+      P3: -1909426025
+      P4: -2098741096
+      P5: -721232779
       TreeLog: 205794843
+      g: -1637836573
+      house: -4047186976618406303
+      p6: -1629229338
+      veza: 98413562
+      window: -1260609941
+      "\u043C\u0456\u0441\u0442": -1771451881
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
