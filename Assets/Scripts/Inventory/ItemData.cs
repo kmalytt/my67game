@@ -16,10 +16,18 @@ public class ItemData : ScriptableObject
     public bool isStackable = true;
     [Min(1)] public int maxStack = 50;
 
+    [Header("Економіка (золото)")]
+    [Tooltip("Скільки золота дає Ящик для продажу за 1 шт. (0 — не продається)")]
+    [Min(0)] public int sellPrice;
+    [Tooltip("Ціна в крамниці Торговця за 1 шт.")]
+    [Min(0)] public int buyPrice;
+
     [Header("Посадка (необов'язково)")]
     [Tooltip("Префаб, який висаджується на клітинку перед гравцем (наприклад, саджанець дерева)")]
     public GameObject plantPrefab;
 
     // Реальний ліміт стаку: 1 для нестакованих, не більше 50 для решти
+    public bool CanBeSold => sellPrice > 0;
+
     public int MaxStack => isStackable ? Mathf.Clamp(maxStack, 1, InventoryManager.MaxStackLimit) : 1;
 }

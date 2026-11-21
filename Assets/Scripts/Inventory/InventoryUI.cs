@@ -10,7 +10,7 @@ public class InventoryUI : MonoBehaviour
 
     // true, якщо клік мишею має йти в UI, а не в ігровий світ
     public static bool BlocksWorldInput =>
-        IsBackpackOpen || IsDragging ||
+        IsBackpackOpen || IsDragging || GameWindow.AnyOpen ||
         (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
 
     [SerializeField] GameObject backpackPanel;
@@ -21,8 +21,19 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] Sprite slotHover;
     [SerializeField] InventorySlotUI[] slotViews;
 
+    public static InventoryUI Instance { get; private set; }
+
     InventoryManager inv;
     int dragFrom = -1;
+    bool externalDrag;
+
+    // Слот інвентаря, з якого зараз тягнуть предмет (-1 — нічого)
+    public int DragFromIndex => dragFrom;
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     public Sprite SlotNormal => slotNormal;
     public Sprite SlotHover => slotHover;
@@ -54,12 +65,31 @@ public class InventoryUI : MonoBehaviour
         }
         IsBackpackOpen = false;
         IsDragging = false;
+        if (Instance == this) Instance = null;
+    }
+
+    // Іконка під курсором для перетягування з інших вікон (Ящик для продажу)
+    public void ShowExternalDrag(Sprite sprite, int count)
+    {
+        externalDrag = true;
+        dragIcon.sprite = sprite;
+        FitIcon(dragIcon, sprite);
+        dragCount.text = count > 1 ? count.ToString() : "";
+        dragIcon.gameObject.SetActive(true);
+        dragIcon.transform.SetAsLastSibling();
+        dragIcon.rectTransform.position = Input.mousePosition;
+    }
+
+    public void HideExternalDrag()
+    {
+        externalDrag = false;
+        if (!IsDragging && dragIcon != null) dragIcon.gameObject.SetActive(false);
     }
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.I)) SetBackpack(!IsBackpackOpen);
-        if (IsDragging) dragIcon.rectTransform.position = Input.mousePosition;
+        if (IsDragging || externalDrag) dragIcon.rectTransform.position = Input.mousePosition;
     }
 
     public void SetBackpack(bool open)

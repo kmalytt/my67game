@@ -35,39 +35,42 @@ public class CharacterInteractController : MonoBehaviour
 
     private void Check()
     {
-        Vector2 position = rgbd2d.position + characterController.lastMotionVector * offsetDistance;
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(position, sizeofInteractableArea);
-
-
-            foreach (Collider2D c in colliders)
+        Interactable hit = FindInteractable();
+        if (hit != null)
         {
-            Interactable hit = c.GetComponent<Interactable>();
-            if (hit != null)
-            {
-                highlightController.Highlight(hit.gameObject);
-                return;
-            }
+            highlightController.Highlight(hit.gameObject);
+            return;
         }
-
         highlightController.Hide();
-
     }
 
     // Повертає true, якщо відбулася взаємодія
     private bool Interact()
     {
+        Interactable hit = FindInteractable();
+        if (hit == null) return false;
+        hit.Interact(character);
+        return true;
+    }
+
+    // Найближчий до точки перед гравцем об'єкт взаємодії (скриня, поштова скринька, ящик, торговець)
+    Interactable FindInteractable()
+    {
         Vector2 position = rgbd2d.position + characterController.lastMotionVector * offsetDistance;
         Collider2D[] colliders = Physics2D.OverlapCircleAll(position, sizeofInteractableArea);
-
+        Interactable best = null;
+        float bestDistance = float.MaxValue;
         foreach (Collider2D c in colliders)
         {
             Interactable hit = c.GetComponent<Interactable>();
-            if (hit != null)
+            if (hit == null) continue;
+            float d = Vector2.Distance(c.ClosestPoint(position), position);
+            if (d < bestDistance)
             {
-                hit.Interact(character);
-                return true;
+                bestDistance = d;
+                best = hit;
             }
         }
-        return false;
+        return best;
     }
 }

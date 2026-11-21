@@ -31,6 +31,8 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHa
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.dragging || ui == null) return;
+        // Відкритий Ящик для продажу: клік перекладає предмет у ящик
+        if (eventData.button == PointerEventData.InputButton.Left && ShippingUI.TryHandleInventoryClick(index)) return;
         if (eventData.button == PointerEventData.InputButton.Left && InventoryManager.IsHotbar(index))
             InventoryManager.Instance.SelectHotbar(index);
         else if (eventData.button == PointerEventData.InputButton.Right)

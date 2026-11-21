@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: button_wide_wood_normal_0
+      name: button_wide_wood_normal
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 48
         height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 6, y: 0, z: 6, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2240a4386834294e0800000000000000
-      internalID: -1976443041454881758
+      spriteID: e20c11c9e22a17395d3823cd9eb64eb0
+      internalID: -1209655808
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e0b13e71c7eff814a9adb8301a676187
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      button_wide_wood_normal_0: -1976443041454881758
+      button_wide_wood_normal: -1209655808
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

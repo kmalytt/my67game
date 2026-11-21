@@ -143,6 +143,31 @@ public class InventoryManager : MonoBehaviour
         return true;
     }
 
+    // Скільки штук цього предмета ще влізе в інвентар
+    public int SpaceFor(ItemData item)
+    {
+        if (item == null) return 0;
+        int max = item.MaxStack, space = 0;
+        foreach (var s in slots)
+        {
+            if (s.IsEmpty) space += max;
+            else if (item.isStackable && s.item == item) space += Mathf.Max(0, max - s.count);
+        }
+        return space;
+    }
+
+    // Забирає кількість зі слоту (наприклад, при перекладанні в Ящик для продажу)
+    public bool RemoveFromSlot(int index, int amount)
+    {
+        if (!Valid(index) || amount <= 0) return false;
+        var s = slots[index];
+        if (s.IsEmpty || s.count < amount) return false;
+        s.count -= amount;
+        if (s.count <= 0) s.Clear();
+        OnInventoryChanged?.Invoke();
+        return true;
+    }
+
     public int CountOf(ItemData item)
     {
         int total = 0;

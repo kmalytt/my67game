@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: watering_can_basic_0
+      name: watering_can_basic
       rect:
         serializedVersion: 2
         x: 0
-        y: 1
+        y: 0
         width: 16
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c0fbbe251ff846ee0800000000000000
-      internalID: -1268730928370565364
+      spriteID: 3a71c03c3bd0f25bd8e528882e3d5eae
+      internalID: -1337761225
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 59fcb597d41b6aa4ebf50b79f90ab4ed
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      watering_can_basic_0: -1268730928370565364
+      watering_can_basic: -1337761225
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
