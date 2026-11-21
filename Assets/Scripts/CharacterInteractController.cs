@@ -8,20 +8,27 @@ public class CharacterInteractController : MonoBehaviour
     [SerializeField] float sizeofInteractableArea = 1.2f;
     Character character;
     [SerializeField] HighlightController highlightController;
+    ToolsCharacterController toolsCharacterController;
     private void Awake()
     {
         characterController = GetComponent<CharacterController2D>();
         rgbd2d = GetComponent<Rigidbody2D>();
         character = GetComponent<Character>();
+        toolsCharacterController = GetComponent<ToolsCharacterController>();
     }
 
     private void Update()
     {
         Check();
 
+        // Єдина точка обробки ЛКМ: спершу взаємодія (NPC, скриня),
+        // і лише якщо поруч немає Interactable — використання інструмента.
         if (Input.GetMouseButtonDown(0))
         {
-            Interact();
+            if (!Interact() && toolsCharacterController != null)
+            {
+                toolsCharacterController.UseTool();
+            }
         }
     }
 
@@ -44,7 +51,9 @@ public class CharacterInteractController : MonoBehaviour
         highlightController.Hide();
 
     }
-    private void Interact()
+
+    // Повертає true, якщо відбулася взаємодія
+    private bool Interact()
     {
         Vector2 position = rgbd2d.position + characterController.lastMotionVector * offsetDistance;
         Collider2D[] colliders = Physics2D.OverlapCircleAll(position, sizeofInteractableArea);
@@ -55,8 +64,9 @@ public class CharacterInteractController : MonoBehaviour
             if (hit != null)
             {
                 hit.Interact(character);
-                break;
+                return true;
             }
         }
+        return false;
     }
 }

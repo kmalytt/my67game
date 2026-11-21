@@ -11,14 +11,10 @@ public class ToolsCharacterController : MonoBehaviour
         character = GetComponent<CharacterController2D>();
         rgbd2d = GetComponent<Rigidbody2D>();
     }
-    private void Update()
-    {
-        if (Input.GetMouseButtonDown(0))
-        {
-            UseTool();
-        }
-    }
-    private void UseTool()
+
+    // ЛКМ тепер обробляє CharacterInteractController:
+    // інструмент спрацьовує лише тоді, коли поруч немає об'єкта для взаємодії.
+    public bool UseTool()
     {
         Vector2 position = rgbd2d.position + character.lastMotionVector * offsetDistance;
         Collider2D[] colliders = Physics2D.OverlapCircleAll(position, sizeofInteractableArea);
@@ -29,10 +25,10 @@ public class ToolsCharacterController : MonoBehaviour
             if (hit != null)
             {
                 hit.Hit();
-                break;
+                return true;
             }
         }
+        return false;
     }
 
 }
-    

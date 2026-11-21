@@ -886,6 +886,7 @@ GameObject:
   - component: {fileID: 344669679}
   - component: {fileID: 344669680}
   - component: {fileID: 344669681}
+  - component: {fileID: 344669682}
   m_Layer: 0
   m_Name: MainCharacter
   m_TagString: Player
@@ -1106,6 +1107,18 @@ MonoBehaviour:
   offsetDistance: 1
   sizeofInteractableArea: 1.2
   highlightController: {fileID: 2094238297}
+--- !u!114 &344669682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344669673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb8855f38f77c84a928cdf12ed76984, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Character
 --- !u!1 &345884257
 GameObject:
   m_ObjectHideFlags: 0

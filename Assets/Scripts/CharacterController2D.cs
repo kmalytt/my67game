@@ -21,10 +21,11 @@ public class CharacterController2D : MonoBehaviour
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 
-        motionVector = new Vector2(
+        // Обмежуємо довжину вектора до 1, щоб по діагоналі швидкість не була вищою
+        motionVector = Vector2.ClampMagnitude(new Vector2(
             horizontal,
             vertical
-            );
+            ), 1f);
         animator.SetFloat("horizontal", horizontal);
         animator.SetFloat("vertical", vertical);
 
