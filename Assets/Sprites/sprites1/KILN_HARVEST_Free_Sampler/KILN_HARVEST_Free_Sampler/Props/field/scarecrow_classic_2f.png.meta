@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: scarecrow_classic_2f_0
+      name: scarecrow_classic
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
+        width: 16
         height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bc6314fef16a153c0800000000000000
-      internalID: -4372531107111815477
+      spriteID: a3aa7e6e2373e669787531361031fe6f
+      internalID: 507972378
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 94646ea5e92cdbf428701ffa0a1a62fd
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      scarecrow_classic_2f_0: -4372531107111815477
+      scarecrow_classic: 507972378
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
