@@ -24,6 +24,7 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHa
         bool has = slot != null && !slot.IsEmpty;
         icon.enabled = has;
         icon.sprite = has ? slot.item.icon : null;
+        if (has) InventoryUI.FitIcon(icon, slot.item.icon);
         count.text = has && slot.count > 1 ? slot.count.ToString() : "";
     }
 

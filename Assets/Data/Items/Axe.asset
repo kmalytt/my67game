@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f8684237315403469171daacb8809bf, type: 3}
   m_Name: Axe
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  id: axe
-  displayName: "\u0421\u043E\u043A\u0438\u0440\u0430"
-  description: "\u0417\u0432\u0438\u0447\u0430\u0439\u043D\u0430 \u0441\u043E\u043A\u0438\u0440\u0430.
-    \u0420\u0443\u0431\u0430\u0454 \u0434\u0435\u0440\u0435\u0432\u0430."
-  icon: {fileID: -1721316330, guid: 8c421ef1401cb4c478518e4869ad29db, type: 3}
+  id: simple_axe
+  displayName: Simple Axe
+  description: "\u041F\u0440\u043E\u0441\u0442\u0430 \u0437\u0430\u043B\u0456\u0437\u043D\u0430
+    \u0441\u043E\u043A\u0438\u0440\u0430 \u043D\u0430 \u0434\u0435\u0440\u0435\u0432'\u044F\u043D\u043E\u043C\u0443
+    \u0434\u0435\u0440\u0436\u0430\u043A\u0443. \u0420\u0443\u0431\u0430\u0454 \u0434\u0435\u0440\u0435\u0432\u0430."
+  icon: {fileID: 863842986234208315, guid: 7df33694939e201419d1851e53cf9caf, type: 3}
   itemType: 0
   toolType: 1
   isStackable: 0
   maxStack: 1
+  plantPrefab: {fileID: 0}

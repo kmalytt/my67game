@@ -154,3 +154,5 @@ MonoBehaviour:
   pickUpDrop: {fileID: 168836398526020162, guid: 8baa7ca528b6c3448b403b349466a210, type: 3}
   dropCount: 5
   spread: 0.7
+  saplingDrop: {fileID: 9198885698818787931, guid: 11938fafbc580ea4d95e3326b20a0e35, type: 3}
+  saplingChance: 0.4

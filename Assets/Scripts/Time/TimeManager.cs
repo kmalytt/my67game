@@ -2,46 +2,87 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// Ігрова доба = 27 хв: день 06:00–21:00 (1200 с), ніч 21:00–06:00 (420 с)
+public enum DayPhase { Night, Dawn, Day, Sunset }
+
+// Повна доба 24 години: 1 ігрова година = 1 хвилина реального часу (доба = 24 хв).
+// Світанок 05:00–07:00, день 07:00–18:00, захід 18:00–20:30, ніч 20:30–05:00.
+// Тест: утримуйте T — час іде в 60 разів швидше (Shift+T — у 600 разів).
 public class TimeManager : MonoBehaviour
 {
-    public const float DayStartHour = 6f;
-    public const float NightStartHour = 21f;
+    public const float DawnStartHour = 5f;
+    public const float DayStartHour = 7f;
+    public const float SunsetStartHour = 18f;
+    public const float NightStartHour = 20.5f;
 
     public static TimeManager Instance { get; private set; }
 
-    [Header("Тривалість (реальні секунди)")]
-    [SerializeField] float dayDuration = 1200f;
-    [SerializeField] float nightDuration = 420f;
+    [Header("Тривалість")]
+    [Tooltip("Скільки реальних секунд триває 1 ігрова година")]
+    [SerializeField, Min(0.01f)] float secondsPerHour = 60f;
     [SerializeField, Range(0f, 23.99f)] float startHour = 8f;
-    [Tooltip("Множник швидкості часу для тестів (1 = нормально)")]
+    [Tooltip("Загальний множник швидкості часу (1 = нормально)")]
     [SerializeField, Min(0f)] float timeScale = 1f;
+
+    [Header("Тестова перемотка (Play Mode)")]
+    [SerializeField] bool debugKeys = true;
+    [SerializeField] KeyCode fastForwardKey = KeyCode.T;
+    [SerializeField, Min(1f)] float fastForwardMultiplier = 60f;
+    [SerializeField, Min(1f)] float fastForwardShiftMultiplier = 600f;
 
     [Header("Global Light 2D")]
     [SerializeField] Light2D globalLight;
-    [SerializeField] Color nightColor = new Color(0.30f, 0.36f, 0.62f);
-    [SerializeField] float nightIntensity = 0.32f;
-    [SerializeField] Color dawnColor = new Color(1f, 0.76f, 0.60f);
-    [SerializeField] float dawnIntensity = 0.75f;
+    [SerializeField] Color nightColor = new Color(0.26f, 0.32f, 0.62f);
+    [SerializeField] float nightIntensity = 0.30f;
+    [SerializeField] Color dawnColor = new Color(1f, 0.78f, 0.66f);
+    [SerializeField] float dawnIntensity = 0.72f;
     [SerializeField] Color dayColor = Color.white;
     [SerializeField] float dayIntensity = 1f;
-    [SerializeField] Color sunsetColor = new Color(1f, 0.60f, 0.40f);
-    [SerializeField] float sunsetIntensity = 0.8f;
+    [SerializeField] Color sunsetColor = new Color(1f, 0.62f, 0.32f);
+    [SerializeField] float sunsetIntensity = 0.82f;
 
-    float cycleTime;
+    float hour;
     bool lastNight;
 
     public int Day { get; private set; } = 1;
-    public float Hour { get; private set; }
-    public bool IsNight => Hour >= NightStartHour || Hour < DayStartHour;
-    public float CycleLength => dayDuration + nightDuration;
+    public float Hour => hour;
+    // Ігрові години від початку гри (для росту рослин тощо)
+    public float TotalHours => (Day - 1) * 24f + hour;
+    public bool IsFastForward { get; private set; }
+
+    public DayPhase Phase
+    {
+        get
+        {
+            if (hour >= DawnStartHour && hour < DayStartHour) return DayPhase.Dawn;
+            if (hour >= DayStartHour && hour < SunsetStartHour) return DayPhase.Day;
+            if (hour >= SunsetStartHour && hour < NightStartHour) return DayPhase.Sunset;
+            return DayPhase.Night;
+        }
+    }
+
+    public bool IsNight => Phase == DayPhase.Night;
+
+    public string PhaseName
+    {
+        get
+        {
+            switch (Phase)
+            {
+                case DayPhase.Dawn: return "Світанок";
+                case DayPhase.Day: return "День";
+                case DayPhase.Sunset: return "Захід сонця";
+                default: return "Ніч";
+            }
+        }
+    }
+
+    // Формат 24 години: 00:00 … 23:59
     public string ClockText
     {
         get
         {
-            int h = Mathf.FloorToInt(Hour);
-            int m = Mathf.FloorToInt((Hour - h) * 60f);
-            return $"{h:00}:{m:00}";
+            int totalMinutes = Mathf.FloorToInt(hour * 60f) % (24 * 60);
+            return $"{totalMinutes / 60:00}:{totalMinutes % 60:00}";
         }
     }
 
@@ -51,8 +92,7 @@ public class TimeManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        cycleTime = HourToCycle(startHour);
-        Hour = CycleToHour(cycleTime);
+        hour = Mathf.Repeat(startHour, 24f);
         lastNight = IsNight;
         ApplyLight();
     }
@@ -64,14 +104,22 @@ public class TimeManager : MonoBehaviour
 
     void Update()
     {
-        cycleTime += Time.deltaTime * timeScale;
-        while (cycleTime >= CycleLength)
+        float speed = timeScale;
+        IsFastForward = debugKeys && Input.GetKey(fastForwardKey);
+        if (IsFastForward)
         {
-            cycleTime -= CycleLength;
+            bool shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            speed *= shift ? fastForwardShiftMultiplier : fastForwardMultiplier;
+        }
+
+        hour += Time.deltaTime * speed / secondsPerHour;
+        while (hour >= 24f)
+        {
+            hour -= 24f;
             Day++;
             OnNewDay?.Invoke(Day);
         }
-        Hour = CycleToHour(cycleTime);
+
         if (IsNight != lastNight)
         {
             lastNight = IsNight;
@@ -80,35 +128,28 @@ public class TimeManager : MonoBehaviour
         ApplyLight();
     }
 
-    // cycleTime = секунди від 06:00
-    float CycleToHour(float t)
-    {
-        if (t < dayDuration) return DayStartHour + 15f * t / dayDuration;
-        return (NightStartHour + 9f * (t - dayDuration) / nightDuration) % 24f;
-    }
-
-    float HourToCycle(float h)
-    {
-        float d = (h - DayStartHour + 24f) % 24f;
-        return d < 15f ? d / 15f * dayDuration : dayDuration + (d - 15f) / 9f * nightDuration;
-    }
-
     void ApplyLight()
     {
         if (globalLight == null) return;
-        Evaluate(Hour, out Color c, out float i);
+        Evaluate(hour, out Color c, out float i);
         globalLight.color = c;
         globalLight.intensity = i;
     }
 
-    // Світанок 06:00–07:30, день 07:30–19:30, захід 19:30–21:00, ніч 21:00–06:00
+    // Плавні переходи між фазами
     void Evaluate(float h, out Color color, out float intensity)
     {
-        if (h >= 6f && h < 6.75f) Lerp(nightColor, nightIntensity, dawnColor, dawnIntensity, (h - 6f) / 0.75f, out color, out intensity);
-        else if (h >= 6.75f && h < 7.5f) Lerp(dawnColor, dawnIntensity, dayColor, dayIntensity, (h - 6.75f) / 0.75f, out color, out intensity);
-        else if (h >= 7.5f && h < 19.5f) { color = dayColor; intensity = dayIntensity; }
-        else if (h >= 19.5f && h < 20.25f) Lerp(dayColor, dayIntensity, sunsetColor, sunsetIntensity, (h - 19.5f) / 0.75f, out color, out intensity);
-        else if (h >= 20.25f && h < 21f) Lerp(sunsetColor, sunsetIntensity, nightColor, nightIntensity, (h - 20.25f) / 0.75f, out color, out intensity);
+        // Світанок 05:00–07:00: ніч → м'яке ранкове світло → день
+        if (h >= 5f && h < 5.75f) Lerp(nightColor, nightIntensity, dawnColor, dawnIntensity, (h - 5f) / 0.75f, out color, out intensity);
+        else if (h >= 5.75f && h < 6.25f) { color = dawnColor; intensity = dawnIntensity; }
+        else if (h >= 6.25f && h < 7f) Lerp(dawnColor, dawnIntensity, dayColor, dayIntensity, (h - 6.25f) / 0.75f, out color, out intensity);
+        // День 07:00–18:00
+        else if (h >= 7f && h < 18f) { color = dayColor; intensity = dayIntensity; }
+        // Захід 18:00–20:30: день → золотисто-помаранчевий → ніч
+        else if (h >= 18f && h < 18.75f) Lerp(dayColor, dayIntensity, sunsetColor, sunsetIntensity, (h - 18f) / 0.75f, out color, out intensity);
+        else if (h >= 18.75f && h < 19.75f) { color = sunsetColor; intensity = sunsetIntensity; }
+        else if (h >= 19.75f && h < 20.5f) Lerp(sunsetColor, sunsetIntensity, nightColor, nightIntensity, (h - 19.75f) / 0.75f, out color, out intensity);
+        // Ніч 20:30–05:00
         else { color = nightColor; intensity = nightIntensity; }
     }
 

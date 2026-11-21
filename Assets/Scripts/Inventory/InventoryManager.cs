@@ -132,6 +132,17 @@ public class InventoryManager : MonoBehaviour
         return amount;
     }
 
+    // Витрачає кількість предметів з активного слоту хотбару
+    public bool ConsumeSelected(int amount = 1)
+    {
+        var s = SelectedSlot;
+        if (s.IsEmpty || amount <= 0 || s.count < amount) return false;
+        s.count -= amount;
+        if (s.count <= 0) s.Clear();
+        OnInventoryChanged?.Invoke();
+        return true;
+    }
+
     public int CountOf(ItemData item)
     {
         int total = 0;

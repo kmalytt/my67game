@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: oak_fall_0
+      name: oak_fall_full
       rect:
         serializedVersion: 2
-        x: 1
+        x: 0
         y: 0
-        width: 45
-        height: 58
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: afdd57d724e7b72d0800000000000000
-      internalID: -3279889079571456518
+      spriteID: 83880ddaffa3506b2e0753e790dd0669
+      internalID: -2115162036
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 71cfdacf5d2314d42a0924e8ca2c6d04
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      oak_fall_0: -3279889079571456518
+      oak_fall_full: -2115162036
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// Світло, що вмикається о 21:00 і вимикається о 06:00 (з коротким плавним переходом)
+// Світло, що вмикається вночі (20:30) і вимикається о 05:00 (з коротким плавним переходом)
 [RequireComponent(typeof(Light2D))]
 public class NightLight : MonoBehaviour
 {
@@ -13,6 +13,10 @@ public class NightLight : MonoBehaviour
     void Awake()
     {
         light2D = GetComponent<Light2D>();
+    }
+
+    void Start()
+    {
         bool night = TimeManager.Instance != null && TimeManager.Instance.IsNight;
         light2D.intensity = night ? onIntensity : 0f;
         light2D.enabled = night;

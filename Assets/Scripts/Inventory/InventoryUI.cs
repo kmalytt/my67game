@@ -86,6 +86,20 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
+    // Іконка в слоті: збереження пропорцій і цілочисельний масштаб (піксель-арт не розтягується).
+    // 16px-іконки показуються 1:1, 32–34px — рівно вдвічі менше.
+    public const float MaxIconSize = 18f;
+
+    public static void FitIcon(Image img, Sprite sprite)
+    {
+        if (img == null || sprite == null) return;
+        img.preserveAspect = true;
+        Vector2 size = sprite.rect.size;
+        float k = 1f;
+        while (Mathf.Max(size.x, size.y) * k > MaxIconSize) k *= 0.5f;
+        img.rectTransform.sizeDelta = size * k;
+    }
+
     public void BeginDrag(int index)
     {
         var slot = inv.GetSlot(index);
@@ -93,6 +107,7 @@ public class InventoryUI : MonoBehaviour
         dragFrom = index;
         IsDragging = true;
         dragIcon.sprite = slot.item.icon;
+        FitIcon(dragIcon, slot.item.icon);
         dragCount.text = slot.count > 1 ? slot.count.ToString() : "";
         dragIcon.gameObject.SetActive(true);
         dragIcon.transform.SetAsLastSibling();

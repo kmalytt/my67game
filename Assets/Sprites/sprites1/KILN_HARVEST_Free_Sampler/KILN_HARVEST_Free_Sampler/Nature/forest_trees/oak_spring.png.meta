@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: oak_spring_0
+      name: oak_spring_full
       rect:
         serializedVersion: 2
-        x: 1
+        x: 0
         y: 0
-        width: 45
-        height: 58
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3a55b6301a4924030800000000000000
-      internalID: 3477505281551455651
+      spriteID: 78ac966c6813c83f7335ec35cb3fe140
+      internalID: -1220464502
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b7b23e02baf688e4da647ae43117a98e
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      oak_spring_0: 3477505281551455651
+      oak_spring_full: -1220464502
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

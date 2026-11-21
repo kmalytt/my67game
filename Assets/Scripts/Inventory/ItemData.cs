@@ -16,6 +16,10 @@ public class ItemData : ScriptableObject
     public bool isStackable = true;
     [Min(1)] public int maxStack = 50;
 
+    [Header("Посадка (необов'язково)")]
+    [Tooltip("Префаб, який висаджується на клітинку перед гравцем (наприклад, саджанець дерева)")]
+    public GameObject plantPrefab;
+
     // Реальний ліміт стаку: 1 для нестакованих, не більше 50 для решти
     public int MaxStack => isStackable ? Mathf.Clamp(maxStack, 1, InventoryManager.MaxStackLimit) : 1;
 }
