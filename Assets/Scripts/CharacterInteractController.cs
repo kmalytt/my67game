@@ -23,7 +23,8 @@ public class CharacterInteractController : MonoBehaviour
 
         // Єдина точка обробки ЛКМ: спершу взаємодія (NPC, скриня),
         // і лише якщо поруч немає Interactable — використання інструмента.
-        if (Input.GetMouseButtonDown(0))
+        // Клік по UI або відкритий рюкзак не впливає на ігровий світ
+        if (Input.GetMouseButtonDown(0) && !InventoryUI.BlocksWorldInput)
         {
             if (!Interact() && toolsCharacterController != null)
             {

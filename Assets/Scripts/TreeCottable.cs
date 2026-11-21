@@ -6,6 +6,10 @@ public class TreeCottable : ToolHit
     [SerializeField] GameObject pickUpDrop;
     [SerializeField] int dropCount = 5;
     [SerializeField] float spread = 0.7f;
+
+    // Дерево рубається лише сокирою
+    public override ToolType RequiredTool => ToolType.Axe;
+
     public override void Hit()
     {
         Destroy(gameObject);

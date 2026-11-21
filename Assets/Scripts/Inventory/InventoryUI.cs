@@ -1,0 +1,115 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+// Хотбар (завжди видно) + рюкзак (Tab / I), рамка активного слота, перетягування предметів
+public class InventoryUI : MonoBehaviour
+{
+    public static bool IsBackpackOpen { get; private set; }
+    public static bool IsDragging { get; private set; }
+
+    // true, якщо клік мишею має йти в UI, а не в ігровий світ
+    public static bool BlocksWorldInput =>
+        IsBackpackOpen || IsDragging ||
+        (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
+
+    [SerializeField] GameObject backpackPanel;
+    [SerializeField] RectTransform hotbarSelectFrame;
+    [SerializeField] Image dragIcon;
+    [SerializeField] Text dragCount;
+    [SerializeField] Sprite slotNormal;
+    [SerializeField] Sprite slotHover;
+    [SerializeField] InventorySlotUI[] slotViews;
+
+    InventoryManager inv;
+    int dragFrom = -1;
+
+    public Sprite SlotNormal => slotNormal;
+    public Sprite SlotHover => slotHover;
+
+    void Start()
+    {
+        inv = InventoryManager.Instance;
+        if (inv == null)
+        {
+            Debug.LogError("InventoryUI: на сцені немає InventoryManager.", this);
+            enabled = false;
+            return;
+        }
+        foreach (var v in slotViews) v.Init(this);
+        inv.OnInventoryChanged += Refresh;
+        inv.OnSelectedHotbarChanged += OnSelected;
+        dragIcon.gameObject.SetActive(false);
+        SetBackpack(false);
+        Refresh();
+        OnSelected(inv.SelectedHotbarIndex);
+    }
+
+    void OnDestroy()
+    {
+        if (inv != null)
+        {
+            inv.OnInventoryChanged -= Refresh;
+            inv.OnSelectedHotbarChanged -= OnSelected;
+        }
+        IsBackpackOpen = false;
+        IsDragging = false;
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.I)) SetBackpack(!IsBackpackOpen);
+        if (IsDragging) dragIcon.rectTransform.position = Input.mousePosition;
+    }
+
+    public void SetBackpack(bool open)
+    {
+        IsBackpackOpen = open;
+        backpackPanel.SetActive(open);
+        if (!open) EndDrag();
+    }
+
+    public void Refresh()
+    {
+        foreach (var v in slotViews) v.Show(inv.GetSlot(v.Index));
+    }
+
+    void OnSelected(int index)
+    {
+        foreach (var v in slotViews)
+        {
+            if (v.Index != index) continue;
+            hotbarSelectFrame.SetParent(v.transform, false);
+            hotbarSelectFrame.anchoredPosition = Vector2.zero;
+            hotbarSelectFrame.SetAsLastSibling();
+            break;
+        }
+    }
+
+    public void BeginDrag(int index)
+    {
+        var slot = inv.GetSlot(index);
+        if (slot.IsEmpty) return;
+        dragFrom = index;
+        IsDragging = true;
+        dragIcon.sprite = slot.item.icon;
+        dragCount.text = slot.count > 1 ? slot.count.ToString() : "";
+        dragIcon.gameObject.SetActive(true);
+        dragIcon.transform.SetAsLastSibling();
+        dragIcon.rectTransform.position = Input.mousePosition;
+    }
+
+    public void DropOn(int index)
+    {
+        if (!IsDragging || dragFrom < 0) return;
+        inv.MoveOrMerge(dragFrom, index);
+        EndDrag();
+    }
+
+    public void EndDrag()
+    {
+        dragFrom = -1;
+        IsDragging = false;
+        if (dragIcon != null) dragIcon.gameObject.SetActive(false);
+    }
+}

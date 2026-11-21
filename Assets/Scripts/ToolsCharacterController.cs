@@ -12,7 +12,7 @@ public class ToolsCharacterController : MonoBehaviour
         rgbd2d = GetComponent<Rigidbody2D>();
     }
 
-    // ЛКМ тепер обробляє CharacterInteractController:
+    // ЛКМ обробляє CharacterInteractController:
     // інструмент спрацьовує лише тоді, коли поруч немає об'єкта для взаємодії.
     public bool UseTool()
     {
@@ -22,11 +22,22 @@ public class ToolsCharacterController : MonoBehaviour
         foreach (Collider2D c in colliders)
         {
             ToolHit hit = c.GetComponent<ToolHit>();
-            if (hit != null)
+            if (hit == null) continue;
+
+            // Потрібний інструмент має лежати в активному слоті хотбару
+            ToolType required = hit.RequiredTool;
+            if (required != ToolType.None)
             {
-                hit.Hit();
-                return true;
+                var inventory = InventoryManager.Instance;
+                if (inventory == null || !inventory.HasToolSelected(required))
+                {
+                    Debug.Log($"Потрібен інструмент: {required}. Виберіть його в хотбарі (1–7).");
+                    return false;
+                }
             }
+
+            hit.Hit();
+            return true;
         }
         return false;
     }

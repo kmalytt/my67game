@@ -107,3 +107,5 @@ MonoBehaviour:
   speed: 4
   pickUpDistance: 1.5
   ttl: 10
+  item: {fileID: 11400000, guid: 52e8e15a5be35234188ccb1abad7fef3, type: 2}
+  count: 1

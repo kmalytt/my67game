@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: slot_hover_0
+      name: slot_hover
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 20
         height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3a7ca31ade0a66cd0800000000000000
-      internalID: -2565185995268241501
+      spriteID: 5bb3a53666d57e17e8063aa982b1f9f6
+      internalID: 420420873
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 92f162f6c2fb3c642982c0999486a591
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      slot_hover_0: -2565185995268241501
+      slot_hover: 420420873
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

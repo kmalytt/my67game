@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: slot_normal_0
+      name: slot_normal
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 20
         height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e13681eb03fc1cd70800000000000000
-      internalID: 9061751733500797726
+      spriteID: 0abfd893dfbf3a0698db41214943b6d3
+      internalID: 904640996
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5cb8bf5ba8338e845bfabf7ef4559593
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      slot_normal_0: 9061751733500797726
+      slot_normal: 904640996
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

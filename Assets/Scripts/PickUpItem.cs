@@ -8,6 +8,10 @@ public class PickUpItem : MonoBehaviour
     [SerializeField] float ttl = 10f;
     bool warnedNoPlayer;
 
+    [Header("Інвентар")]
+    [SerializeField] ItemData item;
+    [SerializeField, Min(1)] int count = 1;
+
     private void Start()
     {
         TryFindPlayer();
@@ -34,6 +38,12 @@ public class PickUpItem : MonoBehaviour
             return;
         }
 
+        // Інвентар заповнений — не притягуємо предмет
+        if (item != null && InventoryManager.Instance != null && !HasSpace())
+        {
+            return;
+        }
+
         transform.position = Vector3.MoveTowards(
             transform.position,
             player.position,
@@ -42,7 +52,17 @@ public class PickUpItem : MonoBehaviour
 
         if (distance < 0.1f)
         {
-            Destroy(gameObject);
+            // Складаємо в інвентар (у стаки до 50); якщо місця немає — предмет лишається на землі
+            if (item == null || InventoryManager.Instance == null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            count = InventoryManager.Instance.AddItem(item, count);
+            if (count <= 0)
+            {
+                Destroy(gameObject);
+            }
         }
     }
 
@@ -61,5 +81,16 @@ public class PickUpItem : MonoBehaviour
 
         player = GameManager.instance.player.transform;
         return true;
+    }
+
+    bool HasSpace()
+    {
+        var inv = InventoryManager.Instance;
+        for (int i = 0; i < InventoryManager.TotalSlots; i++)
+        {
+            var s = inv.GetSlot(i);
+            if (s.IsEmpty || (s.item == item && s.count < item.MaxStack)) return true;
+        }
+        return false;
     }
 }

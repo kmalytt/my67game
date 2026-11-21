@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: hotbar_select_0
+      name: hotbar_select
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e2b14a58022083810800000000000000
-      internalID: 1745147194310400814
+      spriteID: b42c85d030d052d9b77c0aefc7e14a63
+      internalID: 1832746887
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 57f4ae196064e394bb01b72781c4b3d9
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      hotbar_select_0: 1745147194310400814
+      hotbar_select: 1832746887
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
