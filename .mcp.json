@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "unity-editor": {
+      "type": "stdio",
+      "command": "C:\\Users\\Марія\\AppData\\Local\\Unity\\bin\\unity.exe",
+      "args": ["mcp", "--project-path", "D:/LAB/21/Game/my67game"],
+      "env": {
+        "UNITY_NO_AGENT_HINTS": "1"
+      }
+    }
+  }
+}

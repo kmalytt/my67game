@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f8684237315403469171daacb8809bf, type: 3}
+  m_Name: SimpleScythe
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: simple_scythe
+  displayName: "\u041F\u0440\u043E\u0441\u0442\u0430 \u043A\u043E\u0441\u0430"
+  description: "\u041A\u043E\u0441\u0438\u0442\u044C \u0442\u0440\u0430\u0432\u0443
+    \u0439 \u0437\u0431\u0438\u0440\u0430\u0454 \u0441\u0456\u043D\u043E."
+  icon: {fileID: 1790498969, guid: e3c36e61df05216429e9af694a7931cc, type: 3}
+  itemType: 0
+  toolType: 5
+  isStackable: 0
+  maxStack: 1
+  sellPrice: 15
+  buyPrice: 45
+  plantPrefab: {fileID: 0}

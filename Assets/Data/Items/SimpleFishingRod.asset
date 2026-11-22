@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f8684237315403469171daacb8809bf, type: 3}
+  m_Name: SimpleFishingRod
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: simple_fishing_rod
+  displayName: "\u041F\u0440\u043E\u0441\u0442\u0430 \u0432\u0443\u0434\u043A\u0430"
+  description: "\u0414\u043B\u044F \u0440\u0438\u0431\u043E\u043B\u043E\u0432\u043B\u0456
+    \u0437 \u043F\u0456\u0440\u0441\u0430 \u043D\u0430 \u043E\u0437\u0435\u0440\u0456."
+  icon: {fileID: 2039835668, guid: 4ef62251b757efd41a0e7cee17c38609, type: 3}
+  itemType: 0
+  toolType: 6
+  isStackable: 0
+  maxStack: 1
+  sellPrice: 12
+  buyPrice: 35
+  plantPrefab: {fileID: 0}
