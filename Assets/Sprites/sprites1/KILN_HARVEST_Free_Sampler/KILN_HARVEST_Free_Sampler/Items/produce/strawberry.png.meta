@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: strawberry_0
+      name: strawberry
       rect:
         serializedVersion: 2
         x: 0
-        y: 1
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 0
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 03f4eefa6393b2710800000000000000
-      internalID: 1669490993913548592
+      spriteID: b146ea86aa845c9bbc8963d4bdb7ae45
+      internalID: 784973225
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1c6a7f688e32aac4d994e8d82cb49a19
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      strawberry_0: 1669490993913548592
+      strawberry: 784973225
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

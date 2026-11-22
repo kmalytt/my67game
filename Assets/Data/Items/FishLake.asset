@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f8684237315403469171daacb8809bf, type: 3}
+  m_Name: FishLake
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: fish_lake
+  displayName: "\u041E\u0437\u0435\u0440\u043D\u0430 \u0440\u0438\u0431\u0430"
+  description: "\u0423\u043B\u043E\u0432 \u0437 \u043F\u0456\u0440\u0441\u0430 \u043D\u0430
+    \u043E\u0437\u0435\u0440\u0456."
+  icon: {fileID: 8454353227681619947, guid: 9857293b450d10149a6da6dc9447f584, type: 3}
+  itemType: 1
+  toolType: 0
+  isStackable: 1
+  maxStack: 50
+  sellPrice: 35
+  buyPrice: 0
+  plantPrefab: {fileID: 0}

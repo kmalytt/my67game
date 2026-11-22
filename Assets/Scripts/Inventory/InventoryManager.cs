@@ -71,12 +71,14 @@ public class InventoryManager : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.IsPaused) return;
         for (int i = 0; i < HotbarSize; i++)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i)) SelectHotbar(i);
         }
 
-        float wheel = Input.mouseScrollDelta.y;
+        // Коліщатко у вікнах (крамниця, прайс-лист) прокручує список, а не хотбар
+        float wheel = GameWindow.AnyOpen ? 0f : Input.mouseScrollDelta.y;
         if (wheel > 0.01f) SelectHotbar((selectedHotbarIndex - 1 + HotbarSize) % HotbarSize);
         else if (wheel < -0.01f) SelectHotbar((selectedHotbarIndex + 1) % HotbarSize);
     }

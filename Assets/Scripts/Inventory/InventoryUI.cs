@@ -10,7 +10,7 @@ public class InventoryUI : MonoBehaviour
 
     // true, якщо клік мишею має йти в UI, а не в ігровий світ
     public static bool BlocksWorldInput =>
-        IsBackpackOpen || IsDragging || GameWindow.AnyOpen ||
+        IsBackpackOpen || IsDragging || GameWindow.AnyOpen || PauseMenu.IsPaused ||
         (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
 
     [SerializeField] GameObject backpackPanel;
@@ -88,7 +88,7 @@ public class InventoryUI : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.I)) SetBackpack(!IsBackpackOpen);
+        if (!PauseMenu.IsPaused && (Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.I))) SetBackpack(!IsBackpackOpen);
         if (IsDragging || externalDrag) dragIcon.rectTransform.position = Input.mousePosition;
     }
 

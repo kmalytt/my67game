@@ -21,6 +21,6 @@ MonoBehaviour:
   toolType: 0
   isStackable: 1
   maxStack: 50
-  sellPrice: 7
-  buyPrice: 15
+  sellPrice: 3
+  buyPrice: 14
   plantPrefab: {fileID: 0}

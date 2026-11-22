@@ -7,6 +7,13 @@ public class GameWindow : MonoBehaviour
 {
     static readonly List<GameWindow> openWindows = new List<GameWindow>();
     public static bool AnyOpen => openWindows.Count > 0;
+    // Кадр, у якому вікно закрили клавішею Esc (щоб та сама Esc не відкрила паузу)
+    public static int LastEscapeCloseFrame { get; private set; } = -1;
+
+    public static void CloseAll()
+    {
+        foreach (var w in openWindows.ToArray()) w.Close();
+    }
 
     [SerializeField] protected GameObject panel;
     [Tooltip("Вікно закривається, якщо гравець відійшов від об'єкта далі за цю відстань")]
@@ -52,6 +59,7 @@ public class GameWindow : MonoBehaviour
         if (!IsOpen) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            LastEscapeCloseFrame = Time.frameCount;
             Close();
             return;
         }

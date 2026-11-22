@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: potato_0
+      name: potato
       rect:
         serializedVersion: 2
         x: 0
-        y: 1
-        width: 15
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 0
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 732303a2fc0826f40800000000000000
-      internalID: 5720276103968338487
+      spriteID: 3c39ecf518c3d734cf5ed1882d7e0ed9
+      internalID: 1688943864
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 78c35b013b21cfd45b1923060f1364d1
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      potato_0: 5720276103968338487
+      potato: 1688943864
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

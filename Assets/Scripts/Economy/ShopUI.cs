@@ -2,19 +2,26 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Вікно крамниці: товари з іконкою, назвою, описом, ціною та кнопкою «Купити»
+// Вікно крамниці: рівень крамниці і шкала обороту, товари з іконкою, назвою, описом, ціною та «Купити».
+// Товари вищих рівнів видно, але вони заблоковані до відкриття рівня.
 public class ShopUI : GameWindow
 {
     public static ShopUI Instance { get; private set; }
 
     [SerializeField] Text titleText;
     [SerializeField] Text goldText;
+    [SerializeField] Text levelText;
+    [SerializeField] Text progressText;
+    [SerializeField] RectTransform progressFill;
+    [SerializeField] float progressWidth = 120f;
     [SerializeField] RectTransform listContent;
+    [SerializeField] ScrollRect scroll;
     [SerializeField] ShopRowUI rowTemplate;
     [SerializeField] Button closeButton;
 
     readonly List<ShopRowUI> rows = new List<ShopRowUI>();
     TraderInteract trader;
+    int shownLevel = -1;
 
     protected override void Awake()
     {
@@ -34,18 +41,20 @@ public class ShopUI : GameWindow
     {
         trader = target;
         Show(target.transform);
-        titleText.text = $"Крамниця — {target.MerchantName}";
+        titleText.text = target.MerchantName;
         foreach (var r in rows) if (r != null) Destroy(r.gameObject);
         rows.Clear();
-        foreach (var item in target.Stock)
+        foreach (var entry in target.Stock)
         {
-            if (item == null) continue;
+            if (entry == null || entry.item == null) continue;
             var row = Instantiate(rowTemplate, listContent);
             row.gameObject.SetActive(true);
-            row.name = "Row_" + item.id;
-            row.Setup(item, this);
+            row.name = "Row_" + entry.item.id;
+            row.Setup(entry, this);
             rows.Add(row);
         }
+        shownLevel = -1;
+        if (scroll != null) scroll.verticalNormalizedPosition = 1f;
         Refresh();
     }
 
@@ -69,16 +78,41 @@ public class ShopUI : GameWindow
 
     void Refresh()
     {
+        if (trader == null) return;
         int gold = CurrencyManager.Instance != null ? CurrencyManager.Instance.Gold : 0;
         goldText.text = gold.ToString();
-        foreach (var r in rows) if (r != null) r.SetAffordable(gold >= r.Item.buyPrice);
+
+        int level = trader.Level;
+        levelText.text = $"Рівень крамниці: {level}";
+        trader.LevelRange(out int from, out int next);
+        float k;
+        if (next < 0)
+        {
+            progressText.text = "Максимальний рівень — усі товари відкриті";
+            k = 1f;
+        }
+        else
+        {
+            progressText.text = $"Оборот: {trader.Turnover} / {next} золота до рівня {level + 1}";
+            k = Mathf.Clamp01((trader.Turnover - from) / (float)Mathf.Max(1, next - from));
+        }
+        if (progressFill != null) progressFill.sizeDelta = new Vector2(Mathf.Round(progressWidth * k), progressFill.sizeDelta.y);
+
+        foreach (var r in rows) if (r != null) r.Refresh(level, gold);
+        shownLevel = level;
     }
 
-    public void Buy(ItemData item)
+    public void Buy(ShopEntry entry)
     {
+        var item = entry != null ? entry.item : null;
         var cm = CurrencyManager.Instance;
         var inv = InventoryManager.Instance;
-        if (item == null || cm == null || inv == null) return;
+        if (item == null || cm == null || inv == null || trader == null) return;
+        if (trader.Level < entry.level)
+        {
+            UIToast.Show($"«{item.displayName}» відкриється на рівні крамниці {entry.level}.");
+            return;
+        }
         if (!cm.CanAfford(CurrencyType.Gold, item.buyPrice))
         {
             UIToast.Show($"Недостатньо золота: «{item.displayName}» коштує {item.buyPrice}, у вас {cm.Gold}.");

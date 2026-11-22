@@ -32,23 +32,30 @@ public class ToolsCharacterController : MonoBehaviour
         {
             ToolHit hit = c.GetComponent<ToolHit>();
             if (hit == null) continue;
-
-            // Потрібний інструмент має лежати в активному слоті хотбару
-            ToolType required = hit.RequiredTool;
-            if (required != ToolType.None)
-            {
-                var inventory = InventoryManager.Instance;
-                if (inventory == null || !inventory.HasToolSelected(required))
-                {
-                    Debug.Log($"Потрібен інструмент: {required}. Виберіть його в хотбарі (1–7).");
-                    return false;
-                }
-            }
-
-            hit.Hit();
-            return true;
+            return UseToolOn(hit);
         }
         return false;
+    }
+
+    // Використати інструмент з активного слоту на конкретному об'єкті (клік мишкою по дереву)
+    public bool UseToolOn(ToolHit hit)
+    {
+        if (hit == null) return false;
+        // Потрібний інструмент має лежати в активному слоті хотбару
+        ToolType required = hit.RequiredTool;
+        if (required != ToolType.None)
+        {
+            var inventory = InventoryManager.Instance;
+            if (inventory == null || !inventory.HasToolSelected(required))
+            {
+                UIToast.Show(required == ToolType.Axe
+                    ? "Щоб рубати дерева, виберіть сокиру в хотбарі (1–7)."
+                    : $"Потрібен інструмент: {required}. Виберіть його в хотбарі (1–7).");
+                return false;
+            }
+        }
+        hit.Hit();
+        return true;
     }
 
 }
